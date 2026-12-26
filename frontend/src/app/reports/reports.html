@@ -1,0 +1,145 @@
+<main class="reports-page">
+  <header class="page-header">
+    <div>
+      <span class="page-kicker">KiranaAI workspace</span>
+      <h1><mat-icon>analytics</mat-icon>Reports</h1>
+      <p>Review sales and inventory performance from your store data.</p>
+    </div>
+    <button
+      mat-flat-button
+      type="button"
+      class="export-button"
+      (click)="exportReport()"
+      [disabled]="!summary() || isLoading()"
+    >
+      <mat-icon>download</mat-icon>Export CSV
+    </button>
+  </header>
+
+  <section class="report-toolbar">
+    <label for="report-period">Report period</label>
+    <select
+      id="report-period"
+      [ngModel]="period()"
+      (ngModelChange)="setPeriod($event)"
+      [disabled]="isLoading()"
+      data-testid="report-period"
+    >
+      <option value="7d">Last 7 days</option>
+      <option value="30d">Last 30 days</option>
+      <option value="12m">Last 12 months</option>
+    </select>
+  </section>
+
+  @if (errorMessage()) {
+    <div class="error-banner" role="alert">
+      <mat-icon>error_outline</mat-icon>
+      <span>{{ errorMessage() }}</span>
+      <button mat-button type="button" (click)="loadReport()">Retry</button>
+    </div>
+  }
+
+  @if (isLoading() && !summary()) {
+    <div class="state-card" role="status">
+      <mat-icon>sync</mat-icon>
+      <strong>Loading reports</strong>
+      <span>Fetching sales and inventory data from the backend.</span>
+    </div>
+  } @else if (summary(); as report) {
+    <p class="period-caption">
+      {{ getPeriodDescription(report.period) }}
+    </p>
+
+    @if (report.profitDataIncomplete) {
+      <div class="warning-banner" role="alert">
+        <mat-icon>warning</mat-icon>
+        <span>
+          Gross profit is incomplete: {{ report.missingCostSnapshotItemCount }} sale item(s) have no
+          historical cost snapshot. Current product costs were not used as substitutes.
+        </span>
+      </div>
+    }
+
+    <section class="metric-grid" aria-label="Sales report summary">
+      <mat-card class="metric-card">
+        <span>Total sales</span>
+        <strong>₹{{ report.salesTotal | number:'1.2-2' }}</strong>
+        <mat-icon>payments</mat-icon>
+      </mat-card>
+      <mat-card class="metric-card">
+        <span>Sales growth</span>
+        <strong>{{ report.salesGrowthPercent === null ? '—' : (report.salesGrowthPercent + '%') }}</strong>
+        <mat-icon>trending_up</mat-icon>
+      </mat-card>
+      <mat-card class="metric-card">
+        <span>Average order value</span>
+        <strong>₹{{ report.averageOrderValue | number:'1.2-2' }}</strong>
+        <mat-icon>shopping_bag</mat-icon>
+      </mat-card>
+      <mat-card class="metric-card">
+        <span>Sales transactions</span>
+        <strong>{{ report.salesTransactionCount }}</strong>
+        <mat-icon>receipt_long</mat-icon>
+      </mat-card>
+      <mat-card class="metric-card" [class.warning-metric]="report.profitDataIncomplete">
+        <span>Gross profit{{ report.profitDataIncomplete ? ' · incomplete' : '' }}</span>
+        <strong>₹{{ report.grossProfit | number:'1.2-2' }}</strong>
+        <mat-icon>account_balance</mat-icon>
+      </mat-card>
+      <mat-card class="metric-card">
+        <span>Active products</span>
+        <strong>{{ report.inventory.totalActiveProducts }}</strong>
+        <mat-icon>inventory_2</mat-icon>
+      </mat-card>
+      <mat-card class="metric-card warning-metric">
+        <span>Low stock products</span>
+        <strong>{{ report.inventory.totalLowStockProducts }}</strong>
+        <mat-icon>warning</mat-icon>
+      </mat-card>
+      <mat-card class="metric-card danger-metric">
+        <span>Out of stock products</span>
+        <strong>{{ report.inventory.totalOutOfStockProducts }}</strong>
+        <mat-icon>remove_shopping_cart</mat-icon>
+      </mat-card>
+      <mat-card class="metric-card">
+        <span>Customer credit (current)</span>
+        <strong>₹{{ report.pendingCustomerUdhar | number:'1.2-2' }}</strong>
+        <mat-icon>account_balance_wallet</mat-icon>
+      </mat-card>
+    </section>
+
+    <mat-card class="overview-card">
+      <div class="section-heading">
+        <div>
+          <h2>Business overview</h2>
+          <p>Inventory value is current; customer credit is current outstanding Udhar.</p>
+        </div>
+        <button mat-button type="button" (click)="exportReport()" [disabled]="isLoading()">
+          Download CSV
+        </button>
+      </div>
+      <div class="report-grid">
+        <div class="report-tile">
+          <mat-icon>inventory</mat-icon>
+          <span>Current inventory value</span>
+          <strong>₹{{ report.inventory.totalInventoryValue | number:'1.2-2' }}</strong>
+        </div>
+        <div class="report-tile">
+          <mat-icon>schedule</mat-icon>
+          <span>Period start</span>
+          <strong>{{ report.periodStart | date:'mediumDate':'Asia/Kolkata' }}</strong>
+        </div>
+        <div class="report-tile">
+          <mat-icon>event</mat-icon>
+          <span>Period end</span>
+          <strong>{{ endDateForDisplay(report.periodEndExclusive) | date:'mediumDate':'Asia/Kolkata' }}</strong>
+        </div>
+      </div>
+      @if (report.salesTransactionCount === 0) {
+        <p class="empty-message" role="status">
+          No sales were recorded in this period. Sales totals and average order value are zero.
+        </p>
+      }
+    </mat-card>
+  }
+</main>

@@ -1,0 +1,133 @@
+// Include theming for Angular Material with `mat.theme()`.
+// This Sass mixin will define CSS variables that are used for styling Angular Material
+// components according to the Material 3 design spec.
+// Learn more about theming and how to use it for your application's
+// custom components at https://material.angular.dev/guide/theming
+@use '@angular/material' as mat;
+
+html {
+  height: 100%;
+  color-scheme: light;
+  --theme-page-bg: #f4f7fb;
+  --theme-surface: #fff;
+  --theme-surface-muted: #f7f9fb;
+  --theme-surface-hover: #f3f8f8;
+  --theme-heading: #183b56;
+  --theme-text-primary: #29485e;
+  --theme-text-secondary: #536779;
+  --theme-text-muted: #718293;
+  --theme-text-subtle: #8a99a6;
+  --theme-border: #e8edf3;
+  --theme-border-subtle: #edf1f4;
+  --theme-border-input: #dce5eb;
+  --theme-primary-border: #cfe7e1;
+  --theme-primary: #16876f;
+  --theme-primary-button: #16876f;
+  --theme-primary-hover: #36aa99;
+  --theme-primary-soft: #daf4ec;
+  --theme-on-primary: #fff;
+  --theme-success: #16876f;
+  --theme-success-soft: #daf4ec;
+  --theme-warning: #9b6817;
+  --theme-warning-soft: #fff1d6;
+  --theme-warning-border: #ead8a9;
+  --theme-danger: #b44b45;
+  --theme-danger-soft: #ffe4e2;
+  --theme-danger-border: #f1c7c3;
+  --theme-info: #2379b5;
+  --theme-info-soft: #edf5fb;
+  --theme-info-border: #dce8f2;
+  --theme-violet: #7255bd;
+  --theme-violet-soft: #eee8ff;
+  --theme-cyan: #258797;
+  --theme-cyan-soft: #daf4f7;
+  --theme-neutral-soft: #eef0f2;
+  --theme-sidebar-bg: #102a43;
+  --theme-sidebar-text: #c7d4e2;
+  --theme-sidebar-muted: #9fb2c4;
+  --theme-sidebar-highlight: rgba(255, 255, 255, 0.1);
+  --theme-sidebar-active: rgba(24, 169, 153, 0.16);
+  --theme-focus-ring: rgba(54, 170, 153, 0.12);
+  --theme-shadow-card: rgba(40, 69, 92, 0.05);
+  --theme-shadow-card-hover: rgba(40, 69, 92, 0.12);
+  --theme-shadow-header: rgba(27, 59, 86, 0.03);
+  --theme-shadow-popover: rgba(27, 59, 86, 0.16);
+
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    )
+  );
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --theme-page-bg: #111a23;
+  --theme-surface: #192631;
+  --theme-surface-muted: #202f3b;
+  --theme-surface-hover: #293a46;
+  --theme-heading: #e6eef5;
+  --theme-text-primary: #dce6ee;
+  --theme-text-secondary: #c0ced9;
+  --theme-text-muted: #adbdca;
+  --theme-text-subtle: #99adbc;
+  --theme-border: #354653;
+  --theme-border-subtle: #2d3d49;
+  --theme-border-input: #465967;
+  --theme-primary-border: #3a645b;
+  --theme-primary: #63d6c2;
+  --theme-primary-button: #126f61;
+  --theme-primary-hover: #5bd0bb;
+  --theme-primary-soft: #203d3b;
+  --theme-on-primary: #fff;
+  --theme-success: #63d6a9;
+  --theme-success-soft: #1d3d37;
+  --theme-warning: #ffd17a;
+  --theme-warning-soft: #44371f;
+  --theme-warning-border: #65532e;
+  --theme-danger: #ff9a91;
+  --theme-danger-soft: #492b2d;
+  --theme-danger-border: #694044;
+  --theme-info: #8bc7f2;
+  --theme-info-soft: #20384b;
+  --theme-info-border: #38536a;
+  --theme-violet: #c5b0ff;
+  --theme-violet-soft: #342d4c;
+  --theme-cyan: #87d7e1;
+  --theme-cyan-soft: #1e3d45;
+  --theme-neutral-soft: #2a3944;
+  --theme-sidebar-bg: #101d28;
+  --theme-sidebar-text: #d1dce5;
+  --theme-sidebar-muted: #a9bac7;
+  --theme-sidebar-highlight: rgba(255, 255, 255, 0.1);
+  --theme-sidebar-active: rgba(91, 208, 187, 0.18);
+  --theme-focus-ring: rgba(91, 208, 187, 0.2);
+  --theme-shadow-card: rgba(0, 0, 0, 0.2);
+  --theme-shadow-card-hover: rgba(0, 0, 0, 0.32);
+  --theme-shadow-header: rgba(0, 0, 0, 0.18);
+  --theme-shadow-popover: rgba(0, 0, 0, 0.42);
+}
+
+body {
+  color-scheme: inherit;
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+  margin: 0;
+  height: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+/* You can add global styles to this file, and also import other style files */

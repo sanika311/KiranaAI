@@ -1,0 +1,356 @@
+.sales-page {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 22px 28px 36px;
+  color: var(--theme-text-primary);
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 0 0 18px;
+}
+
+.page-kicker {
+  color: var(--theme-primary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .7px;
+  text-transform: uppercase;
+}
+
+.page-header h1 {
+  margin: 4px 0;
+  color: var(--theme-heading);
+  font-size: 27px;
+}
+
+.page-header p {
+  margin: 0;
+  color: var(--theme-text-muted);
+  font-size: 13px;
+}
+
+.add-button,
+.form-actions button[mat-flat-button] {
+  min-height: 40px;
+  border-radius: 8px;
+  background: var(--theme-primary-button) !important;
+  color: var(--theme-on-primary) !important;
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.metric-card {
+  position: relative;
+  min-height: 108px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 18px;
+  border: 1px solid var(--theme-border);
+  border-radius: 10px;
+  background: var(--theme-surface);
+  box-shadow: 0 3px 12px var(--theme-shadow-card);
+}
+
+.metric-card > span {
+  color: var(--theme-text-muted);
+  font-size: 12px;
+}
+
+.metric-card > strong {
+  color: var(--theme-heading);
+  font-size: 23px;
+}
+
+.metric-card > mat-icon {
+  position: absolute;
+  top: 20px;
+  right: 18px;
+  color: var(--theme-primary);
+}
+
+.warning-metric > mat-icon,
+.warning-metric > strong {
+  color: var(--theme-warning);
+}
+
+.sale-form-card,
+.sales-card {
+  margin-bottom: 16px;
+  padding: 18px;
+  border: 1px solid var(--theme-border);
+  border-radius: 10px;
+  background: var(--theme-surface);
+  box-shadow: 0 3px 12px var(--theme-shadow-card);
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.section-heading h2,
+.section-heading h3 {
+  margin: 0 0 4px;
+  color: var(--theme-heading);
+  font-size: 15px;
+}
+
+.section-heading p {
+  margin: 0;
+  color: var(--theme-text-subtle);
+  font-size: 11px;
+}
+
+.sale-header-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 12px;
+}
+
+.walk-in-reminder {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: -4px 0 12px;
+  color: var(--theme-warning);
+  font-size: 12px;
+}
+
+.walk-in-reminder mat-icon {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  font-size: 16px;
+}
+
+.sale-header-fields mat-form-field,
+.sale-item-row mat-form-field {
+  width: 100%;
+}
+
+.customer-selection {
+  min-width: 0;
+}
+
+.items-heading {
+  align-items: center;
+  margin-top: 6px;
+}
+
+.sale-items {
+  display: grid;
+  gap: 4px;
+}
+
+.sale-item-row {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) 150px minmax(120px, auto) 40px;
+  align-items: center;
+  gap: 10px;
+}
+
+.line-price {
+  color: var(--theme-text-muted);
+  font-size: 12px;
+}
+
+.sale-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 10px 0 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--theme-border-subtle);
+  color: var(--theme-text-secondary);
+  font-size: 13px;
+}
+
+.sale-total small {
+  color: var(--theme-text-subtle);
+  font-size: 10px;
+}
+
+.sale-total strong {
+  color: var(--theme-heading);
+  font-size: 18px;
+}
+
+.form-error {
+  margin: 0 0 12px;
+  color: var(--theme-danger);
+  font-size: 12px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.search-field {
+  width: min(420px, 100%);
+  font-size: 12px;
+}
+
+.search-field mat-icon {
+  margin-right: 4px;
+  color: var(--theme-text-subtle);
+}
+
+.result-count {
+  color: var(--theme-text-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.sales-table {
+  width: 100%;
+  min-width: 940px;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.sales-table th {
+  height: 42px;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--theme-border);
+  background: var(--theme-surface-muted);
+  color: var(--theme-text-subtle);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .35px;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.sales-table td {
+  height: 58px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--theme-border-subtle);
+  color: var(--theme-text-secondary);
+  white-space: nowrap;
+}
+
+.sales-table td strong {
+  color: var(--theme-text-primary);
+}
+
+.sales-table td strong.has-balance {
+  color: var(--theme-warning);
+}
+
+.items-summary {
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.empty-state {
+  height: 200px;
+  text-align: center;
+  color: var(--theme-text-subtle);
+}
+
+.empty-state mat-icon,
+.empty-state strong,
+.empty-state span {
+  display: block;
+  margin: 0 auto 7px;
+}
+
+.empty-state mat-icon {
+  width: 32px;
+  height: 32px;
+  color: var(--theme-text-subtle);
+  font-size: 32px;
+}
+
+.empty-state strong {
+  color: var(--theme-text-secondary);
+  font-size: 14px;
+}
+
+.empty-state span {
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  .sales-page {
+    padding: 14px 12px 28px;
+  }
+
+  .page-header {
+    align-items: center;
+  }
+
+  .metric-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sale-header-fields,
+  .sale-item-row {
+    grid-template-columns: 1fr;
+  }
+
+  .sale-item-row {
+    gap: 0;
+  }
+
+  .line-price {
+    margin-bottom: 8px;
+  }
+
+  .sale-form-card,
+  .sales-card {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-header {
+    align-items: flex-start;
+  }
+
+  .page-header h1 {
+    font-size: 23px;
+  }
+
+  .add-button {
+    width: 42px;
+    min-width: 42px;
+    padding: 0;
+    overflow: hidden;
+    font-size: 0;
+  }
+
+  .add-button mat-icon {
+    margin: 0;
+  }
+}

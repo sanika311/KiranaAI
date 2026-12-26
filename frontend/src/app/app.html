@@ -1,0 +1,147 @@
+<mat-sidenav-container class="shell" [class.sidebar-collapsed]="!sidebarExpanded() && !mobileViewport()">
+  <mat-sidenav
+    class="sidebar"
+    [class.compact]="!sidebarExpanded() && !mobileViewport()"
+    [opened]="mobileViewport() ? mobileSidebarOpen() : true"
+    [mode]="mobileViewport() ? 'over' : 'side'"
+    (openedChange)="onSidebarOpenedChange($event)"
+  >
+    <a class="brand" routerLink="/dashboard" (click)="closeHeaderPanels()" aria-label="KiranaAI Dashboard">
+      <span class="brand-mark"><mat-icon>storefront</mat-icon></span>
+      @if (sidebarExpanded() || mobileViewport()) {
+        <span>{{ title() }}</span>
+      }
+    </a>
+    @if (mobileViewport()) {
+      <button class="sidebar-close" type="button" (click)="toggleSidebar()" aria-label="Close navigation" data-testid="sidebar-close">
+        <mat-icon>close</mat-icon>
+      </button>
+    }
+
+    <nav class="nav-list" aria-label="Main navigation">
+      @for (item of menuItems; track item.label) {
+        <a
+          class="nav-item"
+          [routerLink]="item.route"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="menuOptions"
+          [attr.aria-label]="item.label"
+          [title]="!sidebarExpanded() && !mobileViewport() ? item.label : null"
+          (click)="closeHeaderPanels()"
+        >
+          <mat-icon>{{ item.icon }}</mat-icon>
+          @if (sidebarExpanded() || mobileViewport()) {
+            <span>{{ item.label }}</span>
+          }
+        </a>
+      }
+    </nav>
+
+    <div class="store-profile">
+      <div class="store-avatar"><mat-icon>storefront</mat-icon></div>
+      @if (sidebarExpanded() || mobileViewport()) {
+        <div>
+          <strong>Store</strong>
+          <span>Profile</span>
+        </div>
+        <mat-icon>more_vert</mat-icon>
+      }
+    </div>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="main-content">
+    <mat-toolbar class="topbar">
+      <button mat-icon-button type="button" (click)="toggleSidebar()" aria-label="Collapse or expand sidebar" data-testid="sidebar-toggle">
+        <mat-icon>menu</mat-icon>
+      </button>
+      <div class="topbar-title">
+        <span>{{ currentPage() }}</span>
+      </div>
+      <div class="topbar-actions">
+        <div class="search-control">
+          <button mat-icon-button type="button" (click)="toggleSearch()" aria-label="Search products" [attr.aria-expanded]="searchOpen()" data-testid="search-toggle">
+            <mat-icon>search</mat-icon>
+          </button>
+          @if (searchOpen()) {
+            <div class="header-popover search-popover">
+              <label for="global-product-search">Search products</label>
+              <input
+                id="global-product-search"
+                type="search"
+                placeholder="Product name or SKU"
+                [value]="searchQuery()"
+                (input)="searchQuery.set($any($event.target).value)"
+                autocomplete="off"
+                data-testid="global-search"
+              />
+              @if (searchQuery().trim()) {
+                <div class="search-results">
+                  @for (product of searchResults(); track product.id) {
+                    <a
+                      [routerLink]="['/products']"
+                      [queryParams]="{ search: product.name }"
+                      (click)="closeHeaderPanels()"
+                    >
+                      <mat-icon>inventory_2</mat-icon>
+                      <span><strong>{{ product.name }}</strong><small>{{ product.sku }}</small></span>
+                    </a>
+                  } @empty {
+                    <p class="popover-empty">No matching products found.</p>
+                  }
+                </div>
+              } @else {
+                <p class="popover-hint">Search products by name or SKU.</p>
+              }
+            </div>
+          }
+        </div>
+
+        <button
+          mat-icon-button
+          class="theme-toggle"
+          type="button"
+          (click)="toggleTheme()"
+          [attr.aria-label]="themeService.theme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+          [attr.aria-pressed]="themeService.theme() === 'dark'"
+          data-testid="theme-toggle"
+        >
+          <mat-icon>{{ themeService.theme() === 'dark' ? 'light_mode' : 'dark_mode' }}</mat-icon>
+        </button>
+
+        <div class="notification-control">
+          <button mat-icon-button type="button" (click)="toggleNotifications()" aria-label="Notifications" [attr.aria-expanded]="notificationsOpen()" data-testid="notification-toggle">
+            <mat-icon>notifications</mat-icon>
+            @if (!notificationsRead() && notifications.length > 0) {
+              <span class="notification-dot"></span>
+            }
+          </button>
+          @if (notificationsOpen()) {
+            <section class="header-popover notification-popover" aria-label="Notifications">
+              <div class="popover-heading"><strong>Notifications</strong><span>{{ notifications.length }} updates</span></div>
+              @for (notification of notifications; track notification.title) {
+                <a class="notification-item" [routerLink]="notification.route" (click)="closeHeaderPanels()">
+                  <span class="notification-icon" [class]="notification.tone"><mat-icon>{{ notification.icon }}</mat-icon></span>
+                  <span><strong>{{ notification.title }}</strong><small>{{ notification.detail }}</small></span>
+                </a>
+              } @empty {
+                <p class="popover-empty">No notifications to display.</p>
+              }
+            </section>
+          }
+        </div>
+
+        <button mat-button class="profile-button" type="button" (click)="toggleProfile()" aria-label="Open profile menu" [attr.aria-expanded]="profileOpen()" data-testid="profile-toggle">
+          <span class="user-avatar"><mat-icon>person</mat-icon></span><span class="profile-name">Store</span><mat-icon>arrow_drop_down</mat-icon>
+        </button>
+        @if (profileOpen()) {
+          <section class="header-popover profile-popover" aria-label="Profile menu">
+            <a routerLink="/settings" [queryParams]="{ section: 'profile' }" (click)="closeHeaderPanels()"><mat-icon>person</mat-icon><span>Profile</span></a>
+            <a routerLink="/settings" [queryParams]="{ section: 'store' }" (click)="closeHeaderPanels()"><mat-icon>store</mat-icon><span>Store Settings</span></a>
+            <button type="button" (click)="logout()"><mat-icon>logout</mat-icon><span>Logout</span></button>
+          </section>
+        }
+      </div>
+    </mat-toolbar>
+    <router-outlet />
+  </mat-sidenav-content>
+</mat-sidenav-container>

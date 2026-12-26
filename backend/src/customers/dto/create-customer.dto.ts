@@ -1,0 +1,28 @@
+import { Transform } from 'class-transformer';
+import { IsNotEmpty, IsOptional, IsString, MaxLength } from 'class-validator';
+
+const trimText = ({ value }: { value: unknown }): unknown =>
+  typeof value === 'string' ? value.trim() : value;
+
+const trimOptionalText = ({ value }: { value: unknown }): unknown =>
+  typeof value === 'string' ? value.trim() || null : value;
+
+export class CreateCustomerDto {
+  @Transform(trimText)
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(160)
+  name!: string;
+
+  @Transform(trimOptionalText)
+  @IsOptional()
+  @IsString()
+  @MaxLength(30)
+  phone?: string | null;
+
+  @Transform(trimOptionalText)
+  @IsOptional()
+  @IsString()
+  @MaxLength(255)
+  address?: string | null;
+}

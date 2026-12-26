@@ -1,0 +1,39 @@
+<main class="module-page">
+  <section class="demo-banner">
+    <mat-icon>science</mat-icon>
+    <span><strong>Demo mode</strong> - {{ meta.demoNote }}</span>
+  </section>
+
+  <header class="page-header">
+    <div class="page-heading">
+      <span class="page-kicker">KiranaAI workspace</span>
+      <h1><mat-icon>{{ meta.icon }}</mat-icon>{{ meta.title }}</h1>
+      <p>{{ meta.description }}</p>
+    </div>
+    <div class="page-actions">
+      @switch (pageId()) {
+        @case ('settings') {
+          <button mat-flat-button type="button" (click)="saveSettings()"><mat-icon>save</mat-icon>Save settings</button>
+        }
+      }
+    </div>
+  </header>
+
+  @if (pageId() === 'settings') {
+    <mat-card class="module-card settings-card">
+      <div class="section-heading"><div><h2>Store profile</h2><p>Business information for your KiranaAI workspace.</p></div></div>
+      <div class="settings-grid">
+        <label>Store name<input type="text" [ngModel]="storeName()" (ngModelChange)="storeName.set($event)" data-testid="store-name" /></label>
+        <label>Owner name<input type="text" [ngModel]="ownerName()" (ngModelChange)="ownerName.set($event)" /></label>
+        <label>Contact phone<input type="tel" [ngModel]="storePhone()" (ngModelChange)="storePhone.set($event)" /></label>
+        <div class="setting-value"><span>Store type</span><strong>Grocery / Kirana</strong></div>
+      </div>
+      <div class="settings-toggle">
+        <div><strong>Low stock notifications</strong><span>Show alerts when products reach their minimum level.</span></div>
+        <label class="switch-label"><input type="checkbox" [ngModel]="notificationEnabled()" (ngModelChange)="notificationEnabled.set($event)" /><span>{{ notificationEnabled() ? 'On' : 'Off' }}</span></label>
+      </div>
+      @if (savedMessage()) { <p class="saved-message" role="status"><mat-icon>check_circle</mat-icon>{{ savedMessage() }}</p> }
+      <div class="settings-footer"><button mat-flat-button type="button" (click)="saveSettings()" [disabled]="!storeName().trim() || !ownerName().trim() || !storePhone().trim()" data-testid="save-settings"><mat-icon>save</mat-icon>Save settings</button></div>
+    </mat-card>
+  }
+</main>

@@ -1,0 +1,117 @@
+<main class="assistant-page">
+  <header class="assistant-page-header">
+    <div>
+      <span class="page-kicker">KiranaAI workspace</span>
+      <h1><mat-icon>smart_toy</mat-icon>AI Assistant</h1>
+      <p>Ask questions about sales, products, inventory, purchases, and customer Khata.</p>
+    </div>
+  </header>
+
+  <section class="local-access-note" role="note">
+    <mat-icon>info</mat-icon>
+    <span>Local/internal use only. The Assistant is read-only and has no access to change shop records.</span>
+  </section>
+
+  <mat-card class="assistant-chat-card">
+    <div class="assistant-card-header">
+      <span class="assistant-avatar"><mat-icon>smart_toy</mat-icon></span>
+      <div>
+        <h2>KiranaAI Assistant</h2>
+        <p>Answers use available store data and identify incomplete information.</p>
+      </div>
+    </div>
+
+    <section class="chat-thread" aria-live="polite" aria-label="Conversation">
+      @for (message of messages(); track message.id) {
+        <article class="chat-message" [class.user-message]="message.role === 'user'">
+          @if (message.role === 'assistant') {
+            <span class="message-avatar"><mat-icon>smart_toy</mat-icon></span>
+          }
+          <div class="message-body">
+            <p>{{ message.text }}</p>
+            @if (message.sources?.length) {
+              <div class="message-sources" aria-label="Data sources">
+                <strong><mat-icon>database</mat-icon>Data sources</strong>
+                @for (source of message.sources; track source.name + source.periodStart) {
+                  <span>
+                    {{ source.name }}
+                    @if (source.periodStart && source.periodEndExclusive) {
+                      ({{ source.periodStart | date: 'd MMM y': 'Asia/Kolkata' }} –
+                      {{ source.periodEndExclusive | date: 'd MMM y': 'Asia/Kolkata' }} exclusive)
+                    } @else if (source.asOf) {
+                      (as of {{ source.asOf | date: 'd MMM y, h:mm a': 'Asia/Kolkata' }})
+                    }
+                  </span>
+                }
+              </div>
+            }
+            @if (message.warnings?.length) {
+              <div class="message-warnings" role="status">
+                <strong><mat-icon>warning</mat-icon>Data notes</strong>
+                @for (warning of message.warnings; track warning) {
+                  <span>{{ warning }}</span>
+                }
+              </div>
+            }
+            @if (message.dataUsed === false) {
+              <small class="no-data-note">No shop database data was used for this answer.</small>
+            }
+          </div>
+        </article>
+      }
+
+      @if (isLoading()) {
+        <div class="assistant-loading" role="status">
+          <mat-icon>hourglass_top</mat-icon>
+          <span>Checking available shop data and preparing an answer…</span>
+        </div>
+      }
+
+      @if (errorMessage(); as error) {
+        <div class="assistant-error" role="alert">
+          <mat-icon>error_outline</mat-icon>
+          <span>{{ error }}</span>
+          <button mat-stroked-button type="button" (click)="retryLast()" [disabled]="isLoading()">
+            <mat-icon>refresh</mat-icon>Retry
+          </button>
+        </div>
+      }
+    </section>
+
+    <form class="chat-compose" (ngSubmit)="sendMessage()">
+      <label class="visually-hidden" for="assistant-question">Ask KiranaAI a question</label>
+      <input
+        id="assistant-question"
+        type="text"
+        maxlength="1000"
+        autocomplete="off"
+        placeholder="Ask about sales, stock, purchases or customer credit…"
+        [ngModel]="draft()"
+        (ngModelChange)="draft.set($event)"
+        name="question"
+        data-testid="assistant-input"
+      />
+      <button
+        mat-flat-button
+        type="submit"
+        [disabled]="!draft().trim() || isLoading()"
+        data-testid="assistant-send"
+      >
+        <mat-icon>send</mat-icon>Ask
+      </button>
+    </form>
+
+    <div class="suggestion-row" aria-label="Suggested questions">
+      <span>Try asking:</span>
+      <button mat-button type="button" (click)="useSuggestion('Which products are low in stock?')">
+        Low stock products
+      </button>
+      <button mat-button type="button" (click)="useSuggestion('Summarize sales for the last 30 days.')">
+        Sales summary
+      </button>
+      <button mat-button type="button" (click)="useSuggestion('How much customer credit is pending?')">
+        Customer Khata
+      </button>
+    </div>
+  </mat-card>
+</main>

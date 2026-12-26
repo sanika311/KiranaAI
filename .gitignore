@@ -1,0 +1,91 @@
+# Logs
+logs
+**/logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Environment files and secrets
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build output and caches
+dist/
+**/dist/
+dist-ssr
+build/
+**/build/
+out-tsc/
+coverage/
+**/coverage/
+.angular/
+**/.angular/
+.vite/
+**/.vite/
+.cache/
+**/.cache/
+*.tsbuildinfo
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Local databases and backups
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.dump
+*.backup
+*.bak
+
+# Private keys and credentials
+*.pem
+*.key
+*.p12
+*.pfx
+*.p8
+*.ppk
+*.jks
+*.keystore
+id_rsa
+id_ed25519
+secrets/
+credentials/
+
+# Temporary files
+tmp/
+**/tmp/
+temp/
+**/temp/
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# Exclude the unused root Vite starter; frontend/ is the Angular application
+/src/
+/public/
+/index.html
+/package.json
+/package-lock.json
+/vite.config.js

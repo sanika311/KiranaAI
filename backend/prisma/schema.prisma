@@ -1,0 +1,153 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum InventoryTransactionType {
+  PURCHASE_IN
+  SALE_OUT
+  ADJUSTMENT_IN
+  ADJUSTMENT_OUT
+}
+
+model Product {
+  id                    Int                    @id @default(autoincrement())
+  name                  String                 @db.VarChar(160)
+  sku                   String                 @unique @db.VarChar(80)
+  isActive              Boolean                @default(true)
+  categoryId            Int
+  category              Category               @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  unit                  String                 @db.VarChar(40)
+  costPrice             Decimal                @db.Decimal(10, 2)
+  sellingPrice          Decimal                @db.Decimal(10, 2)
+  stockQuantity         Decimal                @default(0) @db.Decimal(10, 3)
+  minimumStockLevel     Decimal                @default(0) @db.Decimal(10, 3)
+  saleItems             SaleItem[]
+  purchaseItems         PurchaseItem[]
+  inventoryTransactions InventoryTransaction[]
+  createdAt             DateTime               @default(now())
+  updatedAt             DateTime               @updatedAt
+
+  @@index([name])
+  @@index([categoryId])
+}
+
+model Category {
+  id          Int       @id @default(autoincrement())
+  name        String    @unique @db.VarChar(100)
+  description String?   @db.VarChar(255)
+  products    Product[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Customer {
+  id        Int      @id @default(autoincrement())
+  name      String   @db.VarChar(160)
+  phone     String?  @unique @db.VarChar(30)
+  address   String?  @db.VarChar(255)
+  sales     Sale[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([name])
+}
+
+model Supplier {
+  id        Int        @id @default(autoincrement())
+  name      String     @db.VarChar(160)
+  phone     String?    @db.VarChar(30)
+  address   String?    @db.VarChar(255)
+  purchases Purchase[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  @@index([name])
+  @@index([phone])
+}
+
+model Sale {
+  id                    Int                    @id @default(autoincrement())
+  customerId            Int?
+  customer              Customer?              @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  saleDate              DateTime               @default(now())
+  totalAmount           Decimal                @db.Decimal(12, 2)
+  amountPaid            Decimal                @default(0) @db.Decimal(12, 2)
+  items                 SaleItem[]
+  inventoryTransactions InventoryTransaction[]
+  createdAt             DateTime               @default(now())
+  updatedAt             DateTime               @updatedAt
+
+  @@index([saleDate])
+  @@index([customerId, saleDate])
+}
+
+model SaleItem {
+  id              Int      @id @default(autoincrement())
+  saleId          Int
+  sale            Sale     @relation(fields: [saleId], references: [id], onDelete: Restrict)
+  productId       Int
+  product         Product  @relation(fields: [productId], references: [id], onDelete: Restrict)
+  quantity        Decimal  @db.Decimal(10, 3)
+  unitPrice       Decimal  @db.Decimal(10, 2)
+  costPriceAtSale Decimal? @db.Decimal(10, 2)
+  lineTotal       Decimal  @db.Decimal(12, 2)
+  createdAt       DateTime @default(now())
+
+  @@index([saleId])
+  @@index([productId])
+}
+
+model Purchase {
+  id                    Int                    @id @default(autoincrement())
+  idempotencyKey        String?                @unique @db.Uuid
+  requestHash           String?                @db.VarChar(64)
+  supplierId            Int
+  supplier              Supplier               @relation(fields: [supplierId], references: [id], onDelete: Restrict)
+  purchaseDate          DateTime               @default(now())
+  totalAmount           Decimal                @db.Decimal(12, 2)
+  amountPaid            Decimal                @default(0) @db.Decimal(12, 2)
+  items                 PurchaseItem[]
+  inventoryTransactions InventoryTransaction[]
+  createdAt             DateTime               @default(now())
+  updatedAt             DateTime               @updatedAt
+
+  @@index([supplierId, purchaseDate])
+}
+
+model PurchaseItem {
+  id         Int      @id @default(autoincrement())
+  purchaseId Int
+  purchase   Purchase @relation(fields: [purchaseId], references: [id], onDelete: Restrict)
+  productId  Int
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Restrict)
+  quantity   Decimal  @db.Decimal(10, 3)
+  unitCost   Decimal  @db.Decimal(10, 2)
+  lineTotal  Decimal  @db.Decimal(12, 2)
+  createdAt  DateTime @default(now())
+
+  @@index([purchaseId])
+  @@index([productId])
+}
+
+model InventoryTransaction {
+  id         Int                      @id @default(autoincrement())
+  productId  Int
+  product    Product                  @relation(fields: [productId], references: [id], onDelete: Restrict)
+  type       InventoryTransactionType
+  quantity   Decimal                  @db.Decimal(10, 3)
+  saleId     Int?
+  sale       Sale?                    @relation(fields: [saleId], references: [id], onDelete: SetNull)
+  purchaseId Int?
+  purchase   Purchase?                @relation(fields: [purchaseId], references: [id], onDelete: SetNull)
+  note       String?                  @db.VarChar(255)
+  createdAt  DateTime                 @default(now())
+
+  @@index([productId, createdAt])
+  @@index([saleId])
+  @@index([purchaseId])
+}
